@@ -22,15 +22,15 @@ SCREEN_PCB_D, SCREEN_TAB = 37.5, 26.5  # its board, and how far the pin end is f
 KNOB_HOLE = 7.4
 KNOB_PCB = (19.0, 9.5, 16.5)         # KY-040: width, then from the shaft to each end
 ESP = (51.5, 28.4, 1.6)              # 30-pin ESP32 dev board
-LED_D, LED_PCB = 5.0, (18.5, 15.0)   # KY-016
+LED_D, LED_PCB = 5.0, (18.5, 15.0)   # KY-016, with the light pointing away from the pins
 
 # ---------------- layout ----------------
 WALL, LEAN = 2.4, 12.0               # the engine points up a little
 LIP_Z, END_Z = 9.0, 80.0             # where the silver lip ends and where the back starts
-OUTER = [(46.6, LIP_Z), (48.0, 27.0), (47.2, 52.0), (43.0, END_Z)]   # radius and depth
+OUTER = [(46.6, LIP_Z), (48.0, 27.0), (47.4, 52.0), (45.6, END_Z)]   # radius and depth
 FAN_Z, DISC_Z, DISC_T = 16.0, 17.4, 2.0
 KNOB_Z, PAD_X = 37.0, 41.0
-LED_Z, LED_Y = 33.0, 40.4            # LED_Y is the underside of its board
+LED_Z, LED_Y = 44.0, 43.4            # LED_Y is the top edge of its board, which stands upright
 ESP_Y, ESP_Z = -27.0, 27.5           # pin side and front end of the ESP32 board
 POST_R, POSTS = 36.0, [45, 135, 225, 315]
 TOP = 47.9                           # top of the engine where the plane stands
@@ -94,7 +94,7 @@ def lip():
 
 def nacelle():
     inner = (cq.Workplane("XY").moveTo(0, 0).lineTo(40.2, 0).lineTo(40.2, LIP_Z).lineTo(40.8, 15).lineTo(45.2, 19.4)
-             .spline([(45.6, 27.0), (44.8, 52.0), (40.6, END_Z)], includeCurrent=True).lineTo(40.6, END_Z + 5).lineTo(0, END_Z + 5))
+             .spline([(45.6, 27.0), (45.0, 52.0), (43.2, END_Z)], includeCurrent=True).lineTo(43.2, END_Z + 5).lineTo(0, END_Z + 5))
     s = hull().cut(spin(inner))
     s = s.union(cyl((0, 0), 44.1, LIP_Z - 3, LIP_Z + 0.5).cut(cyl((0, 0), 42.5, 0, 20)))
     # knob on the side: flat inside for the nut to pull against, and a pocket outside
@@ -105,6 +105,11 @@ def nacelle():
     for z in SCREWS:                                    # the stand is screwed on from below
         s = s.union(up(0, z, 4.5, -46.5, -41.5)).cut(up(0, z, 1.25, -55, -42.3))
     return s
+
+
+def slots(s):
+    """Room to slide past the knob's flat spot and the screw posts on the way in."""
+    return s.cut(box(PAD_X - 0.4, 60, -20, 20, 0, 30)).cut(box(-5.2, 5.2, -60, -41.1, 0, 30))
 
 
 def fan():
@@ -124,12 +129,12 @@ def fan():
     blade = cq.Workplane(obj=cq.Solid.makeLoft([slice_(21.4, 0, 4.6, 1.0), slice_(30, 4, 6.0, 0.9), slice_(39.3, 13, 6.6, 0.8)], True))
     for i in range(BLADES):
         s = s.union(blade.rotate((0, 0, 0), (0, 0, 1), i * step))
-    return s.clean()
+    return slots(s.clean())
 
 
 def disc():
     """Holds the screen behind the fan. Its four posts reach the back."""
-    s = cyl((0, 0), 42.7, DISC_Z, DISC_Z + DISC_T)
+    s = slots(cyl((0, 0), 42.7, DISC_Z, DISC_Z + DISC_T))
     s = s.cut(cyl((0, 0), GLASS_D / 2 + 0.3, 0, 40)).cut(box(-11.5, 11.5, 0, 20.5, 0, 40))
     for a in POSTS:
         p = polar(POST_R, a)
@@ -138,8 +143,8 @@ def disc():
 
 
 def back():
-    s = cyl((0, 0), 43.0, END_Z, END_Z + WALL).faces(">Z").edges().chamfer(1.2)
-    s = s.union(cyl((0, 0), 40.2, END_Z - 1.6, END_Z + 0.2).cut(cyl((0, 0), 38.4, 0, 100)))
+    s = cyl((0, 0), 45.6, END_Z, END_Z + WALL).faces(">Z").edges().chamfer(1.2)
+    s = s.union(cyl((0, 0), 42.8, END_Z - 1.6, END_Z + 0.2).cut(cyl((0, 0), 41, 0, 100)))
     for a in POSTS:
         p = polar(POST_R, a)
         s = s.cut(cyl(p, 4.3, 0, END_Z)).cut(cyl(p, 1.7, 0, 100)).cut(cyl(p, 3.2, END_Z + 1.2, 100))
@@ -253,10 +258,11 @@ def electronics():
     add("encoder_board", box(x - 8.1, x - 6.5, -KNOB_PCB[1], KNOB_PCB[2], kz - KNOB_PCB[0] / 2, kz + KNOB_PCB[0] / 2), dark)
     add("encoder_plugs", box(x - 10.8, x - 8.2, KNOB_PCB[2] + 1, KNOB_PCB[2] + 14.5, kz - 6.4, kz + 6.4), plug)
 
-    top = LED_Y + 1.6
-    add("led_board", box(-LED_PCB[1] / 2, LED_PCB[1] / 2, LED_Y, top, LED_Z - 5, LED_Z - 5 + LED_PCB[0]), (0.12, 0.12, 0.14))
-    add("led_bulb", up(0, LED_Z, LED_D / 2, top + 1, top + 7.2).union(cq.Workplane("XY").sphere(LED_D / 2).translate((0, top + 7.2, LED_Z))), (1.0, 0.93, 0.75))
-    add("led_plugs", box(-5.1, 5.1, LED_Y - 2.6, LED_Y - 0.06, LED_Z + LED_PCB[0] - 4, LED_Z + LED_PCB[0] + 10), plug)
+    low, zb = LED_Y - LED_PCB[0], LED_Z + 2.6
+    add("led_board", box(-LED_PCB[1] / 2, LED_PCB[1] / 2, low, LED_Y, zb, zb + 1.6), (0.12, 0.12, 0.14))
+    add("led_bulb", up(0, LED_Z, 2.9, LED_Y + 0.4, LED_Y + 1.4).union(up(0, LED_Z, LED_D / 2, LED_Y + 1.4, LED_Y + 6.5))
+        .union(cq.Workplane("XY").sphere(LED_D / 2).translate((0, LED_Y + 6.5, LED_Z))), (1.0, 0.93, 0.75))
+    add("led_plugs", box(-5.1, 5.1, low - 14.5, low - 0.5, zb - 2.6, zb - 0.06), plug)
 
     add("knob", knob().rotate((0, 0, 0), (0, 1, 0), 90).translate((PAD_X + 5.6, 0, KNOB_Z)), (0.96, 0.5, 0.12))
     add("paint", paint(), (0.97, 0.97, 0.95))
@@ -277,6 +283,17 @@ def check(parts):
             v = vals[i][1].intersect(vals[j][1]).Volume()
             if v > 0.5:
                 bad.append(f"{vals[i][0]} / {vals[j][0]}: {v:.1f} mm3")
+    return bad
+
+
+def check_way_in(P):
+    """Slide the inside parts out through the back, step by step, to see if they get stuck."""
+    bad = []
+    for n in ("fan", "disc"):
+        for step in range(2, 72, 5):
+            v = P[n].translate((0, 0, step)).val().intersect(P["nacelle"].val()).Volume()
+            if v > 0.5:
+                bad.append(f"{n} gets stuck after {step} mm: {v:.1f} mm3")
     return bad
 
 
@@ -331,6 +348,7 @@ if __name__ == "__main__":
     print("overlaps:", check(parts) or "none")
     flip = lambda s: s.rotate((0, 0, 0), (1, 0, 0), 180)
     P = {n: s for n, s, _ in parts}
+    print("stuck on the way in:", check_way_in(P) or "none")
     prints = {"engine": flip(P["nacelle"]), "lip": flip(P["lip"]), "fan": flip(P["fan"]), "screen_holder": P["disc"], "back": flip(P["back"]),
               "runway": P["runway"].rotate((0, 0, 0), (1, 0, 0), 90 - LEAN), "plane": plane(), "stand": stand(), "knob": flip(knob())}
     for n, s in prints.items():
@@ -354,5 +372,5 @@ if __name__ == "__main__":
     render(parts, "render-a380.png", (190, 60, -400), screen="screen-a380.png", glow=(1.0, 0.72, 0.2))
     render(parts, "render-back.png", (230, 150, 360))
     render(parts, "render-exploded.png", (-470, 150, -190), {"lip": (0, 0, -150), "nacelle": (0, 0, -95), "plane": (0, 30, -95), "stand": (0, 14, -95), "knob": (-34, 0, -95),
-           "fan": (0, 0, -20), "screen": (0, 0, 26), "disc": (0, 0, 14), "encoder": (0, 0, 82), "led": (0, 8, 88), "esp32": (0, 0, 108), "back": (0, 0, 140), "runway": (0, -26, -95), "paint": (0, -26, -95)}, size=(1800, 1000), zoom=1.45)
+           "fan": (0, 0, -20), "screen": (0, 0, 26), "disc": (0, 0, 14), "encoder": (0, 0, 82), "led": (0, 8, 76), "esp32": (0, 0, 108), "back": (0, 0, 140), "runway": (0, -26, -95), "paint": (0, -26, -95)}, size=(1800, 1000), zoom=1.45)
     render([p for p in parts if p[0] not in ("back",)], "render-inside.png", (150, 110, 400))

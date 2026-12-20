@@ -117,7 +117,7 @@ So now it's a jet engine:
 
 ## The 3D model
 
-The model is made in Python with a library called CadQuery, like yesterday. It prints in 9 pieces and 5 colours. If every piece was solid it would be 235 g, but prints are mostly hollow, so it should need less.
+The model is made in Python with a library called CadQuery, like yesterday. It prints in 9 pieces and 5 colours. If every piece was solid it would be 238 g, but prints are mostly hollow, so it should need less.
 
 - The engine is a tube, and everything goes in from the back.
 - The fan slides in first. The holder for the screen goes behind it and has four long posts.
@@ -137,7 +137,9 @@ The model is made in Python with a library called CadQuery, like yesterday. It p
 - Browsers aren't allowed to read adsb.fi directly, so the simulator needs a small helper program to show real planes.
 - The bottom of the engine's stand poked out through the front, right in the middle of the fan.
 - The screws for the stand were inside the engine, where no screwdriver could reach them. Now they go in from below.
-- One of the light modules I was going to buy doesn't exist any more, so the parts list has a search link for that one.
+- The fan and the screen holder were 85 mm wide, but the opening at the back was only 81 mm, so nobody could have put it together. The opening is bigger now, and the two parts have cut-outs so they slide past the knob and the screws.
+- The light I picked points sideways on its board, so the board stands upright inside the engine now.
+- One of the light modules I was going to buy doesn't exist any more, so I had to find another one.
 - Every shop makes these boards in slightly different sizes, and I couldn't find the exact size of the screen. I have to measure it before I print.
 
 ## Testing
@@ -146,12 +148,19 @@ None of this has run on real parts yet. These are the checks so far:
 
 - The code compiles with no errors.
 - All 29 automatic checks pass. One of them throws ten minutes of made-up planes at it to see if anything breaks.
-- A check found no overlapping parts in the 3D model.
+- A check found no overlapping parts in the 3D model. Another one slides the fan and the screen holder in from the back, to make sure they don't get stuck.
 - The simulator runs the same code as the gadget. It showed real planes over Dubai, like an Air France flight that had just taken off for Paris.
 
 ## Cost
 
-All the parts come to about $25, plus about $10 for shipping. That's about $35 in total (AED 130). The prices of the screen, the light, the filament and the shipping are guesses for now.
+| What | Price |
+|---|---|
+| Parts from AliExpress | $23.80 |
+| 3D printing, 238 g at $50 per kg | $11.90 |
+| Shipping (estimate) | $15.00 |
+| **Total** | **$50.70** (AED 186.24) |
+
+The screen is the most expensive part, at $6.65.
 
 ## What's next
 
@@ -161,4 +170,4 @@ All the parts come to about $25, plus about $10 for shipping. That's about $35 i
 - Print the engine and see if it fits.
 - Check that the light really shines through the plane.
 
-**Total time spent: around 5 hours**
+**Total time spent: around 6 hours**

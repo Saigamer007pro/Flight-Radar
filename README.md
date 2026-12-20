@@ -46,17 +46,17 @@ The simulator runs the same code as the gadget.
 | # | Part | Needed | AED | USD | Link |
 |---|------|--------|-----|-----|------|
 | 1 | ESP32 board, WROOM-32, 30 pins, USB-C, pins soldered | 1 | 17.59 | $4.79 | [AliExpress](https://www.aliexpress.com/item/1005006863895185.html) |
-| 2 | 1.28&quot; round screen, GC9A01, 240x240, SPI, 7 pins | 1 | 15.00* | $4.08* | [AliExpress](https://www.aliexpress.com/item/1005004360047964.html) |
+| 2 | 1.28&quot; round screen, GC9A01, 240x240, SPI, 7 pins | 1 | 24.44 | $6.65 | [AliExpress](https://www.aliexpress.com/item/1005004360047964.html) |
 | 3 | Rotary encoder KY-040 | 1 | 7.53 | $2.05 | [AliExpress](https://www.aliexpress.com/item/1005012374134834.html) |
-| 4 | RGB light module KY-016, 4 pins | 1 | 4.00* | $1.09* | [search](https://www.aliexpress.com/w/wholesale-KY-016-RGB-LED-module.html) |
-| 5 | Jumper wires, female to female, 20 cm | 16 (pack of 40) | 9.86 | $2.68 | [AliExpress](https://www.aliexpress.com/item/1005009533903770.html) |
+| 4 | RGB light module KY-016, 4 pins | 1 | 3.10 | $0.84 | [search](https://www.aliexpress.com/w/wholesale-KY-016-RGB-LED-module.html) |
+| 5 | Jumper wires, female to female, 20 cm | 16 (pack of 40) | 9.80 | $2.67 | [AliExpress](https://www.aliexpress.com/item/1005009533903770.html) |
 | 6 | M3 x 6 mm self-tapping screws | 6 (pack of 50) | 8.19 | $2.23 | [AliExpress](https://www.aliexpress.com/item/1005009385119995.html) |
 | 7 | USB-A to USB-C data cable, 1 m | 1 | 16.80 | $4.57 | [AliExpress](https://www.aliexpress.com/item/1005006167565080.html) |
-| 8 | 3D-printed engine, plane, stand and knob (9 pieces) | 1 | 14.69* | $4.00* | [case files](https://github.com/Saigamer007pro/Flight-Radar/tree/main/hardware/stl) |
-| 9 | Shipping | 1 | 36.73* | $10.00* |  |
-| | **Total** | | **130.39** | **$35.49** | |
+| 8 | 3D-printed engine, plane, stand and knob (9 pieces) | 1 | 43.70* | $11.90* | [case files](https://github.com/Saigamer007pro/Flight-Radar/tree/main/hardware/stl) |
+| 9 | Shipping | 1 | 55.09* | $15.00* |  |
+| | **Total** | | **186.24** | **$50.70** | |
 
-Prices with a * are guesses. The others are what AliExpress showed me in December 2026. Notes on which option to pick are in [BOM.csv](BOM.csv).
+The prices are from my AliExpress cart in December 2026. The two with a * are estimates: the print is 238 g at $50 per kg. Notes on which option to pick are in [BOM.csv](BOM.csv).
 
 You also need a 3D printer, a small screwdriver, a hot glue gun, a white paint pen for the runway lines and any USB phone charger. **No soldering**, if the boards come with their pins already on.
 
@@ -82,9 +82,9 @@ You also need a 3D printer, a small screwdriver, a hot glue gun, a white paint p
 3. **Test on the table.** Connect everything with the 16 wires, put the code on (see below) and check that it all works before you put it in the engine.
 4. **Outside:** glue the lip onto the front of the engine. Screw the runway on from below with 2 screws, and colour in its lines with the paint pen.
 5. **Screen:** put the glass in the hole of the screen holder with the pins pointing up, and hold the blue board with a few drops of hot glue. Connect its wires.
-6. **Fan:** slide the fan into the engine from the back, blades first, then push the screen holder in behind it.
+6. **Fan:** slide the fan into the engine from the back, blades first and with its flat side towards the knob hole. Then push the screen holder in behind it the same way.
 7. **Knob:** push it through the hole in the side from inside, with its pins pointing up. Tighten its nut from outside and put the orange knob on.
-8. **Light:** put the LED up through the hole in the top and glue its board in place, with the pins towards the back.
+8. **Light:** push the LED up into the hole in the top, so its board hangs down with the pins at the bottom. Hold the top edge of the board with hot glue. Its GND pin is marked - on some boards.
 9. **ESP32:** click it between the two arms on the back, pins up, with the USB side at the opening.
 10. Connect the last wires and close the back with 4 screws. They also hold the fan and the screen in place.
 11. Push the stand into the cup on top and put the plane on it. You can turn the plane any way you like.
