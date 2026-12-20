@@ -25,11 +25,24 @@ There were five ideas to pick from:
 | Mini arcade | A tiny arcade machine with a joystick |
 | Sand clock | Pixel sand that falls when you flip it |
 
-I picked the flight radar. Dubai has one of the busiest airports in the world, so there's nearly always something on the screen.
+I picked the flight radar because I love planes and I'm interested in aviation. It's also really cool to have one here, because Dubai has a lot of planes.
 
 ### My twist
 
 There are lots of flight radars already, so this one has a tiny plane on top that lights up. When a real A380 comes close, it glows gold and the screen says "A380!".
+
+### Sketches
+
+I drew how the design changed in my planner. The arrows show the order:
+
+1. A box with the round radar on the left and a button on the right.
+2. A thinner one on a stand.
+3. A box again, with a radar on top and a stand behind it.
+4. The engine turbine, with the screen in the middle, the knob on the side and a foot under it. Then I added a plane on top.
+
+The fourth one is the one I went with.
+
+![My sketches, from a box to the jet engine](docs/images/journal/sketches.jpg)
 
 ## Hardware decisions
 
@@ -147,3 +160,5 @@ All the parts come to about $25, plus about $10 for shipping. That's about $35 i
 - Connect everything on the table and test it.
 - Print the engine and see if it fits.
 - Check that the light really shines through the plane.
+
+**Total time spent: around 5 hours**
