@@ -120,6 +120,7 @@ It needs 2.4 GHz Wi-Fi, because the ESP32 can't use 5 GHz. If you don't live nea
 | `test/` | Checks for the code. Run them with `python tools/build_sim.py --test` |
 | `tools/` | Scripts that make the map, pictures, wiring drawing and simulator |
 | [`BOM.csv`](BOM.csv) | The parts list |
+| [`JOURNAL.md`](JOURNAL.md) | How day 2 went |
 
 ## Good to know
 
