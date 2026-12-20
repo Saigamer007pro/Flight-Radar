@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+__pycache__/
+# your Wi-Fi password and home location stay on your computer
+src/MySettings.h

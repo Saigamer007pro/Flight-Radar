@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Radar simulator</title>
+<style>
+  :root { --mm: min(6.6px, .92vw, .78vh); --case: #39443c; --lamp: 0, 0, 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #d9d2c3; color: #26302a; font: 15px/1.5 Verdana, sans-serif; }
+  main { flex: 1; display: flex; align-items: center; padding-top: calc(26 * var(--mm)); }
+  /* sizes are the real ones from hardware/case.py, in mm */
+  #case { position: relative; width: calc(94 * var(--mm)); height: calc(72 * var(--mm)); background: var(--case); border-radius: calc(9 * var(--mm)); box-shadow: inset 0 2px 0 #ffffff22, 0 calc(3 * var(--mm)) calc(5 * var(--mm)) #0005; }
+  #bezel { position: absolute; left: calc(8 * var(--mm)); top: calc(11 * var(--mm)); width: calc(48 * var(--mm)); height: calc(48 * var(--mm)); border-radius: 50%;
+    background: repeating-conic-gradient(from -.75deg, #1e2620 0 1.5deg, transparent 1.5deg 10deg); }
+  #bezel::before { content: ""; position: absolute; inset: calc(2 * var(--mm)); border-radius: 50%; background: radial-gradient(circle, #141a16 75%, #2c362f 76% 91%, var(--case) 92%); }
+  canvas { position: absolute; left: calc(7.8 * var(--mm)); top: calc(7.8 * var(--mm)); width: calc(32.4 * var(--mm)); height: calc(32.4 * var(--mm)); border-radius: 50%; }
+  #knob { position: absolute; left: calc(74 * var(--mm)); top: calc(42 * var(--mm)); width: calc(20 * var(--mm)); height: calc(20 * var(--mm)); margin: calc(-10 * var(--mm)); padding: 0; border: 0; border-radius: 50%; background: #f08a24; box-shadow: 0 calc(1 * var(--mm)) 0 #a85a10, 0 calc(2.5 * var(--mm)) calc(3 * var(--mm)) #0006; cursor: pointer; transition: transform .12s; }
+  #knob::after { content: ""; position: absolute; left: 46%; top: 8%; width: 8%; height: 34%; border-radius: 9px; background: #fff6e8; }
+  .key { position: absolute; top: calc(55.5 * var(--mm)); width: calc(8 * var(--mm)); height: calc(7 * var(--mm)); border: 0; border-radius: 8px; background: #2b342e; color: #f4efe4; font: bold calc(4 * var(--mm)) Verdana, sans-serif; line-height: 1; cursor: pointer; }
+  #less { left: calc(65 * var(--mm)); } #more { left: calc(75 * var(--mm)); }
+  #lamp { position: absolute; left: calc(47 * var(--mm)); top: calc(-22 * var(--mm)); width: calc(46 * var(--mm)); margin-left: calc(-23 * var(--mm)); overflow: visible; filter: drop-shadow(0 0 calc(5 * var(--mm)) rgb(var(--lamp))); }
+  #lamp path { fill: #f7f5ee; } #lamp .lit * { fill: rgb(var(--lamp)); } #lamp .lit { mix-blend-mode: multiply; opacity: var(--on, 0); }
+  footer { padding: 12px; text-align: center; max-width: 46em; }
+  footer p { margin: 4px 0; }
+  footer button { font: inherit; color: #f4efe4; background: #2b342e; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #1464c8; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main><div id="case">
+  <svg id="lamp" viewBox="-23 -10 46 22" aria-hidden="true">
+    <g id="shape"><path d="M-1.8,4h3.6v8h-3.6zM-22,3.2L-3,-.6 3,-.6 22,3.2 22,4.4 3,3.6 -3,3.6 -22,4.4zM-.7,-9.5h1.4l.6,7h-2.6zM-6.5,-3.4h13v1h-13z"/><circle r="4.1" cy="0" fill="#f7f5ee"/><circle cx="-14" cy="4.6" r="1.6" fill="#e4e0d4"/><circle cx="-8.5" cy="3.9" r="1.6" fill="#e4e0d4"/><circle cx="8.5" cy="3.9" r="1.6" fill="#e4e0d4"/><circle cx="14" cy="4.6" r="1.6" fill="#e4e0d4"/></g>
+    <g class="lit"><path d="M-22,3.2L-3,-.6 3,-.6 22,3.2 22,4.4 3,3.6 -3,3.6 -22,4.4zM-.7,-9.5h1.4l.6,7h-2.6zM-6.5,-3.4h13v1h-13z"/><circle r="4.1"/></g>
+  </svg>
+  <div id="bezel"><canvas id="screen" width="240" height="240" aria-label="Radar screen"></canvas></div>
+  <button id="knob" aria-label="Press the knob"></button>
+  <button class="key" id="less" aria-label="Turn left">&#8634;</button>
+  <button class="key" id="more" aria-label="Turn right">&#8635;</button>
+</div></main>
+<footer>
+  <p>Turn the knob (mouse wheel or the arrows) to zoom. Press it to see the nearest plane, then turn it for the next one.</p>
+  <p id="source" role="status">Starting...</p>
+  <button id="a380">Send an A380 over</button>
+</footer>
+<script src="radar.js"></script>
+<script src="demo.js"></script>
+<script>
+// radar.js holds the gadget's real C++ code, compiled for the browser.
+// With tools/live.py running, this page shows real planes. Opened on its own,
+// it makes up some flights and hands them over in the same format.
+const $ = id => document.getElementById(id);
+let sim, live = false;
+
+const str = p => { const m = new Uint8Array(sim.memory.buffer); let s = ''; while (m[p]) s += String.fromCharCode(m[p++]); return s; };
+function give(text) {                    // puts text where the C++ code can read it
+  const b = new TextEncoder().encode(text).slice(0, sim.textSize());
+  new Uint8Array(sim.memory.buffer, sim.textBuffer(), b.length).set(b);
+  return b.length;
+}
+
+// ---------------- made-up flights, see demo.js ----------------
+let extra = 0;
+$('a380').onclick = () => {
+  const n = 380 + extra * 7;
+  sendA380(n);
+  extra++;
+  sim.flights(give(demoList()));
+};
+
+// ---------------- running it ----------------
+async function news() {
+  if (live) {
+    const r = await fetch('/live/flights').catch(() => null);
+    sim.flights(give(r && r.ok ? await r.text() : ''));
+  } else sim.flights(give(demoList()));
+  $('source').textContent = live ? `Live: real planes from adsb.fi, updated every 10 seconds. ${sim.count()} in the air right now.` : 'These flights are made up. Run tools/live.py to see the real ones.';
+}
+let asked = '';
+async function routes() {
+  const call = str(sim.routeWanted());
+  if (!call || call === asked) return;
+  asked = call;
+  const r = live ? await fetch('/live/route/' + encodeURIComponent(call)).catch(() => null) : null;
+  const answer = live ? (r && r.ok ? await r.text() : '{}') : demoRoute(call);
+  if (str(sim.routeWanted()) === call) sim.route(give(answer));
+  asked = '';
+}
+const ctx = $('screen').getContext('2d');
+let last = 0, pause = false;
+function frame(t) {
+  const dt = Math.min(.1, (t - last) / 1000); last = t;
+  if (!pause) step(dt);
+  requestAnimationFrame(frame);
+}
+function step(dt) {
+  if (!live) moveDemo(dt);
+  sim.update(dt);
+  routes();
+  const p = sim.draw();
+  ctx.putImageData(new ImageData(new Uint8ClampedArray(sim.memory.buffer, p, 240 * 240 * 4).slice(), 240, 240), 0, 0);
+  const l = sim.light(), c = [l >> 16, l >> 8 & 255, l & 255], k = Math.max(...c);
+  document.documentElement.style.setProperty('--lamp', k ? c.map(v => Math.round(v * 255 / k)).join() + ',' + k / 255 : '0,0,0,0');
+  document.documentElement.style.setProperty('--on', k / 255);
+}
+let angle = 0;
+function turn(n) { sim.turn(n); angle += n * 18; $('knob').style.transform = `rotate(${angle}deg)`; }
+$('less').onclick = () => turn(-1);
+$('more').onclick = () => turn(1);
+$('knob').onclick = () => sim.press();
+$('case').addEventListener('wheel', e => { e.preventDefault(); turn(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+
+(async () => {
+  const bytes = Uint8Array.from(atob(RADAR_WASM), c => c.charCodeAt(0));
+  const none = new Proxy({}, { get: () => () => 0 });
+  const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: none });
+  sim = instance.exports;
+  if (sim._initialize) sim._initialize();
+  if (location.protocol !== 'file:') {
+    const r = await fetch('/live/place').catch(() => null);
+    if (r && r.ok) { home = await r.json(); live = true; }
+  }
+  $('a380').hidden = live;
+  sim.begin(home.lat, home.lon, 2);
+  await news();
+  setInterval(news, 10000);
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>
