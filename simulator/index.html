@@ -5,38 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flight Radar simulator</title>
 <style>
-  :root { --mm: min(6.6px, .92vw, .78vh); --case: #39443c; --lamp: 0, 0, 0; }
+  :root { --mm: min(5.6px, .7vw, .5vh); --lamp: 0, 0, 0, 0; --lit: 247, 245, 238; }
+  @media (max-width: 700px) { :root { --mm: min(.72vw, .45vh); } }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #d9d2c3; color: #26302a; font: 15px/1.5 Verdana, sans-serif; }
-  main { flex: 1; display: flex; align-items: center; padding-top: calc(26 * var(--mm)); }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: linear-gradient(#efe8dc, #cfdfe9); color: #1d2a3d; font: 15px/1.5 Verdana, sans-serif; }
+  main { flex: 1; display: flex; align-items: center; }
   /* sizes are the real ones from hardware/case.py, in mm */
-  #case { position: relative; width: calc(94 * var(--mm)); height: calc(72 * var(--mm)); background: var(--case); border-radius: calc(9 * var(--mm)); box-shadow: inset 0 2px 0 #ffffff22, 0 calc(3 * var(--mm)) calc(5 * var(--mm)) #0005; }
-  #bezel { position: absolute; left: calc(8 * var(--mm)); top: calc(11 * var(--mm)); width: calc(48 * var(--mm)); height: calc(48 * var(--mm)); border-radius: 50%;
-    background: repeating-conic-gradient(from -.75deg, #1e2620 0 1.5deg, transparent 1.5deg 10deg); }
-  #bezel::before { content: ""; position: absolute; inset: calc(2 * var(--mm)); border-radius: 50%; background: radial-gradient(circle, #141a16 75%, #2c362f 76% 91%, var(--case) 92%); }
-  canvas { position: absolute; left: calc(7.8 * var(--mm)); top: calc(7.8 * var(--mm)); width: calc(32.4 * var(--mm)); height: calc(32.4 * var(--mm)); border-radius: 50%; }
-  #knob { position: absolute; left: calc(74 * var(--mm)); top: calc(42 * var(--mm)); width: calc(20 * var(--mm)); height: calc(20 * var(--mm)); margin: calc(-10 * var(--mm)); padding: 0; border: 0; border-radius: 50%; background: #f08a24; box-shadow: 0 calc(1 * var(--mm)) 0 #a85a10, 0 calc(2.5 * var(--mm)) calc(3 * var(--mm)) #0006; cursor: pointer; transition: transform .12s; }
-  #knob::after { content: ""; position: absolute; left: 46%; top: 8%; width: 8%; height: 34%; border-radius: 9px; background: #fff6e8; }
-  .key { position: absolute; top: calc(55.5 * var(--mm)); width: calc(8 * var(--mm)); height: calc(7 * var(--mm)); border: 0; border-radius: 8px; background: #2b342e; color: #f4efe4; font: bold calc(4 * var(--mm)) Verdana, sans-serif; line-height: 1; cursor: pointer; }
-  #less { left: calc(65 * var(--mm)); } #more { left: calc(75 * var(--mm)); }
-  #lamp { position: absolute; left: calc(47 * var(--mm)); top: calc(-22 * var(--mm)); width: calc(46 * var(--mm)); margin-left: calc(-23 * var(--mm)); overflow: visible; filter: drop-shadow(0 0 calc(5 * var(--mm)) rgb(var(--lamp))); }
-  #lamp path { fill: #f7f5ee; } #lamp .lit * { fill: rgb(var(--lamp)); } #lamp .lit { mix-blend-mode: multiply; opacity: var(--on, 0); }
+  #case { position: relative; width: calc(134 * var(--mm)); height: calc(160 * var(--mm)); }
+  #engine { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #lamp { fill: rgb(var(--lit)); filter: drop-shadow(0 0 5px rgb(var(--lamp))) drop-shadow(0 0 2px rgb(var(--lamp))); }
+  canvas { position: absolute; left: calc(45.8 * var(--mm)); top: calc(65.8 * var(--mm)); width: calc(32.4 * var(--mm)); height: calc(32.4 * var(--mm)); border-radius: 50%; }
+  #knob { position: absolute; left: calc(109.5 * var(--mm)); top: calc(72 * var(--mm)); width: calc(16 * var(--mm)); height: calc(20 * var(--mm)); padding: 0; border: 0; border-radius: calc(1 * var(--mm)) calc(2.5 * var(--mm)) calc(2.5 * var(--mm)) calc(1 * var(--mm)); cursor: pointer;
+    background: linear-gradient(#0005, #fff3 30%, #0000 60%, #0006), repeating-linear-gradient(#f08a24 0 calc(1.5 * var(--mm)), #b8600f calc(1.5 * var(--mm)) calc(2 * var(--mm))) 0 calc(var(--turn, 0) * 1px); transition: background-position .15s; }
+  #knob:active { transform: translateX(calc(-1 * var(--mm))); }
+  .key { position: absolute; left: calc(111 * var(--mm)); width: calc(13 * var(--mm)); height: calc(10 * var(--mm)); border: 0; border-radius: 8px; background: #213d6b; color: #fff; font: bold calc(6 * var(--mm)) Verdana, sans-serif; line-height: 1; cursor: pointer; }
+  #more { top: calc(59 * var(--mm)); } #less { top: calc(95 * var(--mm)); }
   footer { padding: 12px; text-align: center; max-width: 46em; }
   footer p { margin: 4px 0; }
-  footer button { font: inherit; color: #f4efe4; background: #2b342e; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
-  button:focus-visible { outline: 3px solid #1464c8; outline-offset: 3px; }
+  footer button { font: inherit; color: #fff; background: #213d6b; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #c2410c; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main><div id="case">
-  <svg id="lamp" viewBox="-23 -10 46 22" aria-hidden="true">
-    <g id="shape"><path d="M-1.8,4h3.6v8h-3.6zM-22,3.2L-3,-.6 3,-.6 22,3.2 22,4.4 3,3.6 -3,3.6 -22,4.4zM-.7,-9.5h1.4l.6,7h-2.6zM-6.5,-3.4h13v1h-13z"/><circle r="4.1" cy="0" fill="#f7f5ee"/><circle cx="-14" cy="4.6" r="1.6" fill="#e4e0d4"/><circle cx="-8.5" cy="3.9" r="1.6" fill="#e4e0d4"/><circle cx="8.5" cy="3.9" r="1.6" fill="#e4e0d4"/><circle cx="14" cy="4.6" r="1.6" fill="#e4e0d4"/></g>
-    <g class="lit"><path d="M-22,3.2L-3,-.6 3,-.6 22,3.2 22,4.4 3,3.6 -3,3.6 -22,4.4zM-.7,-9.5h1.4l.6,7h-2.6zM-6.5,-3.4h13v1h-13z"/><circle r="4.1"/></g>
+  <svg id="engine" viewBox="-62 -82 134 160" aria-hidden="true">
+    <defs>
+      <linearGradient id="lipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#aab2bb"/><stop offset="1" stop-color="#6f7883"/></linearGradient>
+      <radialGradient id="duct"><stop offset=".8" stop-color="#0003"/><stop offset="1" stop-color="#000a"/></radialGradient>
+      <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c3cf"/><stop offset="1" stop-color="#59636f"/></linearGradient>
+    </defs>
+    <path d="M-44,71h88v3a2,2 0 0 1 -2,2h-84a2,2 0 0 1 -2,-2z" fill="#34373c"/><path d="M-34,71.2h4v2h-4zM-26,71.2h4v2h-4zM-18,71.2h4v2h-4zM14,71.2h4v2h-4zM22,71.2h4v2h-4zM30,71.2h4v2h-4z" fill="#f6f6f2"/>
+    <path d="M-9,40h18v31h-18z" fill="#2a2c30"/>
+    <path d="M-5.6,-51h11.2v6h-11.2z" fill="#1c3358"/><circle r="48" fill="#213d6b"/><circle r="46.6" fill="url(#lipG)"/><circle r="40.2" fill="#2b323b"/>
+    <g fill="url(#blade)" stroke="#2b323b" stroke-width=".5"><path d="M21.00,0.00L29.93,2.09 38.97,9.00A40,40 0 0 1 35.32,18.78L28.37,9.77 20.24,5.61z"/><path d="M20.15,5.92L28.13,10.44 34.86,19.61A40,40 0 0 1 28.60,27.97L24.46,17.36 17.84,11.09z"/><path d="M17.67,11.35L24.04,17.94 27.92,28.64A40,40 0 0 1 19.56,34.89L18.58,23.55 13.99,15.66z"/><path d="M13.75,15.87L18.02,23.99 18.72,35.35A40,40 0 0 1 8.94,38.99L11.19,27.83 9.01,18.97z"/><path d="M8.72,19.10L10.53,28.09 8.01,39.19A40,40 0 0 1 -2.41,39.93L2.90,29.86 3.30,20.74z"/><path d="M2.99,20.79L2.19,29.92 -3.36,39.86A40,40 0 0 1 -13.56,37.63L-5.63,29.47 -2.67,20.83z"/><path d="M-2.99,20.79L-6.33,29.32 -14.45,37.30A40,40 0 0 1 -23.61,32.29L-13.70,26.69 -8.43,19.23z"/><path d="M-8.72,19.10L-14.34,26.35 -24.38,31.71A40,40 0 0 1 -31.75,24.33L-20.67,21.74 -13.51,16.08z"/><path d="M-13.75,15.87L-21.18,21.25 -32.32,23.56A40,40 0 0 1 -37.32,14.39L-25.96,15.04 -17.49,11.62z"/><path d="M-17.67,11.35L-26.31,14.42 -37.65,13.50A40,40 0 0 1 -39.86,3.30L-29.14,7.12 -20.06,6.22z"/><path d="M-20.15,5.92L-29.30,6.42 -39.93,2.35A40,40 0 0 1 -39.18,-8.07L-29.97,-1.38 -21.00,0.32z"/><path d="M-21.00,0.00L-29.93,-2.09 -38.97,-9.00A40,40 0 0 1 -35.32,-18.78L-28.37,-9.77 -20.24,-5.61z"/><path d="M-20.15,-5.92L-28.13,-10.44 -34.86,-19.61A40,40 0 0 1 -28.60,-27.97L-24.46,-17.36 -17.84,-11.09z"/><path d="M-17.67,-11.35L-24.04,-17.94 -27.92,-28.64A40,40 0 0 1 -19.56,-34.89L-18.58,-23.55 -13.99,-15.66z"/><path d="M-13.75,-15.87L-18.02,-23.99 -18.72,-35.35A40,40 0 0 1 -8.94,-38.99L-11.19,-27.83 -9.01,-18.97z"/><path d="M-8.72,-19.10L-10.53,-28.09 -8.01,-39.19A40,40 0 0 1 2.41,-39.93L-2.90,-29.86 -3.30,-20.74z"/><path d="M-2.99,-20.79L-2.19,-29.92 3.36,-39.86A40,40 0 0 1 13.56,-37.63L5.63,-29.47 2.67,-20.83z"/><path d="M2.99,-20.79L6.33,-29.32 14.45,-37.30A40,40 0 0 1 23.61,-32.29L13.70,-26.69 8.43,-19.23z"/><path d="M8.72,-19.10L14.34,-26.35 24.38,-31.71A40,40 0 0 1 31.75,-24.33L20.67,-21.74 13.51,-16.08z"/><path d="M13.75,-15.87L21.18,-21.25 32.32,-23.56A40,40 0 0 1 37.32,-14.39L25.96,-15.04 17.49,-11.62z"/><path d="M17.67,-11.35L26.31,-14.42 37.65,-13.50A40,40 0 0 1 39.86,-3.30L29.14,-7.12 20.06,-6.22z"/><path d="M20.15,-5.92L29.30,-6.42 39.93,-2.35A40,40 0 0 1 39.18,8.07L29.97,1.38 21.00,-0.32z"/></g><circle r="40.2" fill="url(#duct)"/>
+    <circle r="22" fill="#8c96a2"/><circle r="20.8" fill="#4c5560"/><circle r="17" fill="#14171b"/>
+    <g id="lamp" transform="translate(0,-63)"><g id="shape"><path d="M-1.9,3h3.8v10h-3.8zM-.7,-12h1.4l.7,9h-2.8zM-9,1.6h18v1.4h-18z"/><circle r="4.8" cy="-1.4"/><path d="M-23,1.4L0,0 23,1.4v1.6h-46z"/><circle cx="-14.5" cy="1.4" r="1.8"/><circle cx="-8.5" cy="1.4" r="1.8"/><circle cx="8.5" cy="1.4" r="1.8"/><circle cx="14.5" cy="1.4" r="1.8"/></g></g>
   </svg>
-  <div id="bezel"><canvas id="screen" width="240" height="240" aria-label="Radar screen"></canvas></div>
+  <canvas id="screen" width="240" height="240" aria-label="Radar screen"></canvas>
   <button id="knob" aria-label="Press the knob"></button>
-  <button class="key" id="less" aria-label="Turn left">&#8634;</button>
-  <button class="key" id="more" aria-label="Turn right">&#8635;</button>
+  <button class="key" id="less" aria-label="Turn down">&#9662;</button>
+  <button class="key" id="more" aria-label="Turn up">&#9652;</button>
 </div></main>
 <footer>
   <p>Turn the knob (mouse wheel or the arrows) to zoom. Press it to see the nearest plane, then turn it for the next one.</p>
@@ -100,11 +108,12 @@ function step(dt) {
   const p = sim.draw();
   ctx.putImageData(new ImageData(new Uint8ClampedArray(sim.memory.buffer, p, 240 * 240 * 4).slice(), 240, 240), 0, 0);
   const l = sim.light(), c = [l >> 16, l >> 8 & 255, l & 255], k = Math.max(...c);
-  document.documentElement.style.setProperty('--lamp', k ? c.map(v => Math.round(v * 255 / k)).join() + ',' + k / 255 : '0,0,0,0');
-  document.documentElement.style.setProperty('--on', k / 255);
+  const css = document.documentElement.style, hot = c.map(v => v * 255 / (k || 1)), on = Math.min(1, k / 255 * 1.2);
+  css.setProperty('--lamp', [...hot.map(Math.round), on].join());
+  css.setProperty('--lit', [247, 245, 238].map((w, i) => Math.round(w + (hot[i] * .7 + 255 * .3 - w) * on)).join());
 }
 let angle = 0;
-function turn(n) { sim.turn(n); angle += n * 18; $('knob').style.transform = `rotate(${angle}deg)`; }
+function turn(n) { sim.turn(n); angle -= n * 5; $('knob').style.setProperty('--turn', angle); }
 $('less').onclick = () => turn(-1);
 $('more').onclick = () => turn(1);
 $('knob').onclick = () => sim.press();

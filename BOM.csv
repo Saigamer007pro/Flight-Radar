@@ -4,8 +4,8 @@ Item,Part,Qty,Price (AED),Price (USD),Link,Notes
 3,Rotary encoder KY-040,1,7.53,2.05,https://www.aliexpress.com/item/1005012374134834.html,Option: 1 PCS. This is the knob
 4,RGB light module KY-016; 4 pins,1,4.00,1.09,https://www.aliexpress.com/w/wholesale-KY-016-RGB-LED-module.html,Price is a guess. Goes inside the plane
 5,Jumper wires; female to female; 20 cm,16 (pack of 40),9.86,2.68,https://www.aliexpress.com/item/1005009533903770.html,Must be female to female
-6,M3 x 6 mm self-tapping screws,4 (pack of 50),8.19,2.23,https://www.aliexpress.com/item/1005009385119995.html,Options: M3 (50pcs) + 6mm
+6,M3 x 6 mm self-tapping screws,6 (pack of 50),8.19,2.23,https://www.aliexpress.com/item/1005009385119995.html,Options: M3 (50pcs) + 6mm
 7,USB-A to USB-C data cable; 1 m,1,16.80,4.57,https://www.aliexpress.com/item/1005006167565080.html,Not needed if you already have one that carries data
-8,3D-printed case; plane; stand and knob,1,7.35,2.00,https://github.com/Saigamer007pro/Flight-Radar/tree/main/hardware/stl,Filament estimate; under 100 g. Print the plane and stand in white
+8,3D-printed engine; plane; stand and knob (9 pieces),1,14.69,4.00,https://github.com/Saigamer007pro/Flight-Radar/tree/main/hardware/stl,Filament estimate; about 150-200 g in 5 colours or fewer
 9,Shipping,1,36.73,10.00,,Estimate
-,Total,,123.05,33.49,,1 USD = 3.6725 AED
+,Total,,130.39,35.49,,1 USD = 3.6725 AED

@@ -1,6 +1,6 @@
 # Flight Radar
 
-A little desk radar that shows the real planes flying over you right now, with a tiny A380 on top that lights up when a real one comes by.
+A jet engine for your desk with a radar in the middle of its fan. It shows the real planes flying over you right now, and the tiny A380 on top lights up when a real one comes by.
 
 ![Flight Radar](docs/images/render-front.png)
 
@@ -13,7 +13,7 @@ This is day 2 of my challenge to make one gadget a day until the 31st of Decembe
 ## What it does
 
 - Planes light up when the green line passes them, like on a real radar.
-- **Turn the knob** to zoom: 10, 20, 40 or 80 km around you.
+- **Turn the knob** on the side to zoom: 10, 20, 40 or 80 km around you.
 - **Press the knob** to see the nearest plane: its airline, where it's going, how high and how fast it is. Turn the knob for the next plane and press to go back.
 - It draws the coast and the airports, so you can see where everything is.
 
@@ -50,15 +50,15 @@ The simulator runs the same code as the gadget.
 | 3 | Rotary encoder KY-040 | 1 | 7.53 | $2.05 | [AliExpress](https://www.aliexpress.com/item/1005012374134834.html) |
 | 4 | RGB light module KY-016, 4 pins | 1 | 4.00* | $1.09* | [search](https://www.aliexpress.com/w/wholesale-KY-016-RGB-LED-module.html) |
 | 5 | Jumper wires, female to female, 20 cm | 16 (pack of 40) | 9.86 | $2.68 | [AliExpress](https://www.aliexpress.com/item/1005009533903770.html) |
-| 6 | M3 x 6 mm self-tapping screws | 4 (pack of 50) | 8.19 | $2.23 | [AliExpress](https://www.aliexpress.com/item/1005009385119995.html) |
+| 6 | M3 x 6 mm self-tapping screws | 6 (pack of 50) | 8.19 | $2.23 | [AliExpress](https://www.aliexpress.com/item/1005009385119995.html) |
 | 7 | USB-A to USB-C data cable, 1 m | 1 | 16.80 | $4.57 | [AliExpress](https://www.aliexpress.com/item/1005006167565080.html) |
-| 8 | 3D-printed case, plane, stand and knob | 1 | 7.35* | $2.00* | [case files](https://github.com/Saigamer007pro/Flight-Radar/tree/main/hardware/stl) |
+| 8 | 3D-printed engine, plane, stand and knob (9 pieces) | 1 | 14.69* | $4.00* | [case files](https://github.com/Saigamer007pro/Flight-Radar/tree/main/hardware/stl) |
 | 9 | Shipping | 1 | 36.73* | $10.00* |  |
-| | **Total** | | **123.05** | **$33.49** | |
+| | **Total** | | **130.39** | **$35.49** | |
 
 Prices with a * are guesses. The others are what AliExpress showed me in December 2026. Notes on which option to pick are in [BOM.csv](BOM.csv).
 
-You also need a 3D printer, a small screwdriver, a hot glue gun and any USB phone charger. **No soldering**, if the boards come with their pins already on.
+You also need a 3D printer, a small screwdriver, a hot glue gun, a white paint pen for the runway lines and any USB phone charger. **No soldering**, if the boards come with their pins already on.
 
 ## Wiring
 
@@ -69,13 +69,25 @@ You also need a 3D printer, a small screwdriver, a hot glue gun and any USB phon
 ![All the parts](docs/images/render-exploded.png)
 
 1. **Measure first.** Sellers make these boards in slightly different sizes. If yours are different, change the numbers at the top of `hardware/case.py` and run it again.
-2. **Print** the five files in `hardware/stl`. Print the plane and the stand in white so the light shines through. They're already the right way round. The plane may need a little support under its nose and tail.
-3. **Test on the table.** Connect everything with the 16 wires, put the code on (see below) and check that it all works before you put it in the case.
-4. **Screen:** put the glass in the ring with the pins pointing down, and hold it with a few drops of hot glue on the edge of the blue board.
-5. **Knob:** push it through its hole with the pins pointing up, then tighten its nut from the front. Put the orange knob on.
-6. **Light:** put the LED up through the hole in the top and glue its board in place.
-7. **ESP32:** click it into the clips on the back, with the USB side at the opening.
-8. Close the back with 4 screws, push the stand into the cup on top, and put the plane on it. You can turn the plane any way you like.
+2. **Print** the nine files in `hardware/stl`. They're already the right way round. The plane may need a little support under its nose and tail, and the engine under its cup.
+
+   | Piece | Colour |
+   |---|---|
+   | `engine`, `back` | Dark blue |
+   | `lip`, `fan` | Silver |
+   | `screen_holder`, `runway` | Black |
+   | `plane`, `stand` | White, so the light shines through |
+   | `knob` | Orange |
+
+3. **Test on the table.** Connect everything with the 16 wires, put the code on (see below) and check that it all works before you put it in the engine.
+4. **Outside:** glue the lip onto the front of the engine. Screw the runway on from below with 2 screws, and colour in its lines with the paint pen.
+5. **Screen:** put the glass in the hole of the screen holder with the pins pointing up, and hold the blue board with a few drops of hot glue. Connect its wires.
+6. **Fan:** slide the fan into the engine from the back, blades first, then push the screen holder in behind it.
+7. **Knob:** push it through the hole in the side from inside, with its pins pointing up. Tighten its nut from outside and put the orange knob on.
+8. **Light:** put the LED up through the hole in the top and glue its board in place, with the pins towards the back.
+9. **ESP32:** click it between the two arms on the back, pins up, with the USB side at the opening.
+10. Connect the last wires and close the back with 4 screws. They also hold the fan and the screen in place.
+11. Push the stand into the cup on top and put the plane on it. You can turn the plane any way you like.
 
 ![Inside](docs/images/render-inside.png)
 
@@ -121,5 +133,3 @@ It needs 2.4 GHz Wi-Fi, because the ESP32 can't use 5 GHz. If you don't live nea
 - Routes: [adsbdb.com](https://www.adsbdb.com)
 - Coastline: [Natural Earth](https://www.naturalearthdata.com)
 - Screen library: [LovyanGFX](https://github.com/lovyan03/LovyanGFX)
-
-I made this with the help of AI, which wrote most of the code and made the 3D model.

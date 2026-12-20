@@ -7,7 +7,7 @@
 #define PIN_TFT_CS   5
 #define PIN_TFT_SCLK 18
 #define PIN_TFT_MOSI 23
-#define TFT_ROTATION 0      // 0 to 3, if the picture is the wrong way up
+#define TFT_ROTATION 2      // 0 to 3. It's 2 because the pins point up inside the engine
 
 // Knob (KY-040), five pins next to each other. The knob needs under 2 mA, so
 // two ordinary pins can be its + and GND. That way nothing has to be soldered.
