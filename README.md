@@ -48,7 +48,7 @@ The simulator runs the same code as the gadget.
 | 1 | ESP32 board, WROOM-32, 30 pins, USB-C, pins soldered | 1 | 17.59 | $4.79 | [AliExpress](https://www.aliexpress.com/item/1005006863895185.html) |
 | 2 | 1.28&quot; round screen, GC9A01, 240x240, SPI, 7 pins | 1 | 24.44 | $6.65 | [AliExpress](https://www.aliexpress.com/item/1005004360047964.html) |
 | 3 | Rotary encoder KY-040 | 1 | 7.53 | $2.05 | [AliExpress](https://www.aliexpress.com/item/1005012374134834.html) |
-| 4 | RGB light module KY-016, 4 pins | 1 | 3.10 | $0.84 | [search](https://www.aliexpress.com/w/wholesale-KY-016-RGB-LED-module.html) |
+| 4 | RGB light module KY-016, 4 pins | 1 | 3.10 | $0.84 | [AliExpress](https://www.aliexpress.com/item/32763494360.html) |
 | 5 | Jumper wires, female to female, 20 cm | 16 (pack of 40) | 9.80 | $2.67 | [AliExpress](https://www.aliexpress.com/item/1005009533903770.html) |
 | 6 | M3 x 6 mm self-tapping screws | 6 (pack of 50) | 8.19 | $2.23 | [AliExpress](https://www.aliexpress.com/item/1005009385119995.html) |
 | 7 | USB-A to USB-C data cable, 1 m | 1 | 16.80 | $4.57 | [AliExpress](https://www.aliexpress.com/item/1005006167565080.html) |
